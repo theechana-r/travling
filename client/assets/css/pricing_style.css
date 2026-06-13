@@ -1,0 +1,41 @@
+@font-face {
+    font-family: lato-bold;
+    src: url(/client/assets/fonts/Lato-Bold.ttf);
+}
+
+.pricing {
+    margin-top: 30px;
+}
+
+.pricing-title {
+    font-family: lato-bold;
+    font-weight: 700;
+    font-size: 52px;
+    line-height: 64px;
+    vertical-align: middle;
+    text-align: center;
+    color: #333333;
+    margin-bottom: 20px;
+}
+
+.price-card{
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.price{
+    color: #42A8C3;
+    margin: 20px 0px;
+}
+
+.book-btn{
+    border: none;
+    background-color: #FA8443;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+}

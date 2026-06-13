@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travling! Travel Website Landing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+    <div class="background">
+        <img src="./assets/icons/Vector 99.svg" alt="" class="bg-line">
+        <header class="header">
+            <div class="head-container">
+                <div class="container">
+                    <div class="laptop-menu">
+                        <nav class="navbar navbar-expand-sm">
+                            <div class="container-fluid">
+
+                                <span class="navbar-text">
+                                    <div class="head-text">Travling!</div>
+                                </span>
+
+                                <ul class="navbar-nav menu-list">
+                                    <li class="nav-item">
+                                        <a class="nav-link menu-link" href="index.html">Home</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link menu-link" href="./assets/pages/contact.html">Contact Us</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link menu-link" href="./assets/pages/about.html">About Us</a>
+                                    </li>
+                                </ul>
+
+                                <div class="buttons" id="desktopAuthButtons">
+
+                                    <button type="button" class="login-btn" data-bs-toggle="modal"
+                                        data-bs-target="#loginModal">
+                                        Login
+                                    </button>
+
+                                    <button type="button" class="signup-btn" data-bs-toggle="modal"
+                                        data-bs-target="#signupModal">
+                                        Sign up
+                                    </button>
+
+                                </div>
+
+                                <div id="desktopProfile" style="display: none;">
+
+                                    <div id="desktopProfileBox">
+
+                                        <i class="fa fa-user-circle" id="desktopProfileIcon">
+                                        </i>
+
+                                        <span id="desktopUserName"></span>
+
+                                    </div>
+
+                                    <button id="desktopLogoutBtn">
+                                        Logout
+                                    </button>
+
+                                </div>
+
+                            </div>
+                            <!-- Modal -->
+                            <div class="modal" id="loginModal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-head">
+                                            <!-- Modal Header -->
+                                            <div class="modal-header">
+                                                <h4 class="modal-title">Login</h4>
+                                                <button type="button" class="btn-close"
+                                                    data-bs-dismiss="modal"></button>
+                                            </div>
+                                        </div>
+                                        <div class="modal-background">
+                                            <!-- Modal body -->
+                                            <div class="modal-body">
+                                                <form class="login-form" id="desktopLoginForm">
+                                                    <div>
+                                                        <div><label for="loginemail">Email</label></div>
+                                                        <div><input type="email" id="loginemail"></div>
+                                                    </div>
+                                                    <div>
+                                                        <div><label for="loginpwd">Password</label></div>
+                                                        <div><input type="password" id="loginpwd"></div>
+                                                    </div>
+                                                    <div>
+                                                        <button class="submit-btn" type="submit">LOGIN</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal" id="signupModal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-head">
+                                            <!-- Modal Header -->
+                                            <div class="modal-header">
+                                                <h4 class="modal-title">Sign-Up</h4>
+                                                <button type="button" class="btn-close"
+                                                    data-bs-dismiss="modal"></button>
+                                            </div>
+                                        </div>
+                                        <div class="modal-background">
+                                            <!-- Modal body -->
+                                            <div class="modal-body">
+                                                <form class="signup-form" id="desktopSignupForm">
+                                                    <div>
+                                                        <div><label for="signupname">Name</label></div>
+                                                        <div><input type="text" id="signupname"></div>
+                                                    </div>
+                                                    <div>
+                                                        <div><label for="signupemail">Email</label></div>
+                                                        <div><input type="email" id="signupemail"></div>
+                                                    </div>
+                                                    <div>
+                                                        <div><label for="signuppwd">Password</label></div>
+                                                        <div><input type="password" id="signuppwd"></div>
+                                                    </div>
+                                                    <div>
+                                                        <button class="submit-btn" type="submit">SIGN UP</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="mobile-menu">
+                        <div class="offcanvas offcanvas-start" id="side-menu">
+                            <div class="offcanvas-header">
+                                <div id="profileSection" style="display: none;">
+
+                                    <div>
+
+                                        <i class="fa fa-user-circle" id="mobileProfileIcon">
+                                        </i>
+
+                                        <span id="mobileUserName"></span>
+
+                                    </div>
+
+                                    <button id="mobileLogoutBtn">
+                                        Logout
+                                    </button>
+
+                                </div>
+                                <h1 class="offcanvas-title">
+                                    <div class="head-text">Travling!</div>
+                                </h1>
+                                <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+                            </div>
+                            <div class="offcanvas-body">
+                                <a class="nav-link menu-link" href="index.html">
+                                    <p class="menu-link">Home</p>
+                                </a>
+                                <a class="nav-link menu-link" href="./assets/pages/contact.html">
+                                    <p class="menu-link">Contact Us</p>
+                                </a>
+                                <a class="nav-link menu-link" href="./assets/pages/about.html">
+                                    <p class="menu-link">About Us</p>
+                                </a>
+                                <div class="buttons" id="authButtons">
+
+                                    <button type="button" class="login-btn" data-bs-toggle="modal"
+                                        data-bs-target="#mobileLogin">
+                                        Login
+                                    </button>
+
+                                    <button type="button" class="signup-btn" data-bs-toggle="modal"
+                                        data-bs-target="#mobileSignup">
+                                        Sign Up
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal" id="mobileLogin">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-head">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Login</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                    </div>
+                                    <div class="modal-background">
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            <form class="login-form" id="loginForm">
+                                                <div>
+                                                    <div><label for="mobilemail">Email</label></div>
+                                                    <div><input type="email" id="mobilemail"></div>
+                                                </div>
+                                                <div>
+                                                    <div><label for="mobilepwd">Password</label></div>
+                                                    <div><input type="password" id="mobilepwd"></div>
+                                                </div>
+                                                <div>
+                                                    <button class="submit-btn" type="submit">LOGIN</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal" id="mobileSignup">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-head">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Sign-Up</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                    </div>
+                                    <div class="modal-background">
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            <form class="signup-form" id="signupForm">
+                                                <div>
+                                                    <div><label for="mobileSignupname">Name</label></div>
+                                                    <div><input type="text" id="mobileSignupname"></div>
+                                                </div>
+                                                <div>
+                                                    <div><label for="mobileSignupemail">Email</label></div>
+                                                    <div><input type="email" id="mobileSignupemail"></div>
+                                                </div>
+                                                <div>
+                                                    <div><label for="mobileSignuppwd">Password</label></div>
+                                                    <div><input type="password" id="mobileSignuppwd"></div>
+                                                </div>
+                                                <div>
+                                                    <button class="submit-btn" type="submit">SIGN UP</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="container-fluid">
+                            <div class="mobile-head">
+                                <span class="head-text">Travling!</span>
+                                <button class="btn" type="button" data-bs-toggle="offcanvas"
+                                    data-bs-target="#side-menu">
+                                    <div class="menu-icon"><i class="fa fa-bars"></i></div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="hero">
+            <div class="hero-container">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6 col-12">
+                            <div class="text-left">
+                                <h2 class="hero-title">Start your journey by one click, explore beautiful world!</h2>
+                                <p class="hero-body">Plan and book your perfect trip with expert advice, travel tips,
+                                    destination information and inspiration from us!</p>
+                                <div class="download">
+                                    <a href="./shop.html">Explore our products <img
+                                            src="./assets/icons/Right.svg" alt="right"></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-12">
+                            <div class="img-right">
+                                <img src="./assets/img/girl.png" alt="travel girl" class="hero-image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </section>
+        <section class="trend" id="popular-destinations">
+            <div class="container">
+                <div class="trend-title-body">
+                    <h1 class="trend-title">Popular Destinations</h1>
+                    <p class="trend-body">Vacations to make your experience enjoyable in India!</p>
+                </div>
+                <div class="list-cards">
+                    <div class="row" id="listing-container">
+
+                    </div>
+                </div>
+                <div class="showmore">
+                    <a href="./shop.html"><button class="show-btn">Show more</button></a>
+                </div>
+            </div>
+        </section>
+        <section class="bottom">
+            <div class="container">
+                <div class="row">
+
+                    <div class="col-md-6 col-12">
+                        <div class="img-left">
+                            <img src="./assets/img/man-woman.png" alt="travellers" class="bottom-image">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-12">
+
+                        <div class="container">
+                            <div class="bottom-title-body">
+                                <h3 class="bottom-title">Why Choose Us</h3>
+                                <p class="bottom-body">Enjoy different experiences in every place you visit and discover
+                                    new
+                                    and affordable adventures of course.</p>
+                            </div>
+                        </div>
+
+                        <div class="container">
+                            <div class="list">
+                                <div class="container">
+                                    <div class="list-item">
+                                        <div class="item-image">
+                                            <img src="./assets/img/flight (3).png" alt="flight" class="list-image">
+                                        </div>
+                                        <div class="item-content">
+                                            <p class="item-title">Flight Ticket</p>
+                                            <p class="item-body">
+                                                Book flight tickets easily and travel to your dream destination with
+                                                comfort and convenience.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="container">
+                                    <div class="list-item">
+                                        <div class="item-image">
+                                            <img src="./assets/img/flight (2).png" alt="flight" class="list-image">
+                                        </div>
+                                        <div class="item-content">
+                                            <p class="item-title">Accommodation</p>
+                                            <p class="item-body">
+                                                Find comfortable stays and accommodations that match your budget and
+                                                travel preferences.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="container">
+                                    <div class="list-item">
+                                        <div class="item-image">
+                                            <img src="./assets/img/flight (1).png" alt="flight" class="list-image">
+                                        </div>
+                                        <div class="item-content">
+                                            <p class="item-title">Packaged Tour</p>
+                                            <p class="item-body">
+                                                Explore our all-inclusive tour packages designed to give you a
+                                                hassle-free travel experience.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="footer-section">
+            <div class="container">
+                <div class="footer-title-btn">
+                    <div class="footer-title">
+                        <h1 class="footer-heading">Travel smarter, explore farther, and make every moment count.</h1>
+                    </div>
+                    <button class="book-button" onclick="scrollToDestinations()">Book now! <img
+                            src="./assets/icons/Right.svg" alt="right"></button>
+                </div>
+            </div>
+            <footer class="footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-5 col-12 left-col">
+                            <div class="footer-left">
+                                <div class="logo">
+                                    <img src="./assets/icons/Icon.svg" alt="logo" class="logo-icon">
+                                    <p class="logo-text">Travling!</p>
+                                </div>
+                                <div class="rights">
+                                    <p class="copyright">Copyright © 2020 Travling! ltd.</p>
+                                    <p class="copyright">All rights reserved</p>
+                                </div>
+                                <div class="social-links">
+                                    <a href="https://www.instagram.com/travlingweb?utm_source=qr" target="_blank"><img
+                                            src="./assets/icons/insta.svg" alt="social icons" class="icons"></a>
+                                    <a href="http://facebook.com/profile.php?id=61590756601926" target="_blank">
+                                        <i class="fa fa-facebook icons"></i>
+                                    </a>
+                                    <a href="https://x.com/Travlingweb" target="_blank"><img
+                                            src="./assets/icons/twitter.svg" alt="social icons" class="icons"></a>
+                                    <a href="https://www.youtube.com/channel/UCl5JAeQ6hEDo4Z8lAXEvJlQ/"
+                                        target="_blank"><img src="./assets/icons/youtube.svg" alt="social icons"
+                                            class="icons"></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-7 col-12">
+                            <div class="footer-right">
+                                <div class="row">
+                                    <div class="col-md-4 col-12">
+                                        <div class="company">
+                                            <div class="company-head">
+                                                <h5 class="footer-titles">Company</h5>
+                                            </div>
+                                            <div class="company-text">
+                                                <a href="./assets/pages/about.html">
+                                                    <p class="footer-texts">About Us</p>
+                                                </a>
+                                                <a href="./assets/pages/blog.html">
+                                                    <p class="footer-texts">Blog</p>
+                                                </a>
+                                                <a href="./assets/pages/contact.html">
+                                                    <p class="footer-texts">Contact Us</p>
+                                                </a>
+                                                <a href="./assets/pages/pricing.html">
+                                                    <p class="footer-texts">Pricing</p>
+                                                </a>
+                                                <a href="./assets/pages/testimonials.html">
+                                                    <p class="footer-texts">Testimonals</p>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="support">
+                                            <div class="support-head">
+                                                <h5 class="footer-titles">Support</h5>
+                                            </div>
+                                            <div class="support-text">
+                                                <a href="./assets/pages/help.html">
+                                                    <p class="footer-texts">Help Center</p>
+                                                </a>
+                                                <a href="./assets/pages/terms.html">
+                                                    <p class="footer-texts">Terms of service</p>
+                                                </a>
+                                                <a href="./assets/pages/legal.html">
+                                                    <p class="footer-texts">Legal</p>
+                                                </a>
+                                                <a href="./assets/pages/privacy_policy.html">
+                                                    <p class="footer-texts">Privacy Policy</p>
+                                                </a>
+                                                <a href="./assets/pages/status.html">
+                                                    <p class="footer-texts">Status</p>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="message">
+                                            <div class="message-text">
+                                                <h5 class="footer-titles">Stay up to date!</h5>
+                                            </div>
+                                            <div class="message-box">
+                                                <input type="email" class="send-message"
+                                                    placeholder="Your email address">
+                                                <button onclick="openGmail()" class="send-btn">
+                                                    <img src="./assets/icons/send.svg" alt="send" class="send">
+                                                </button>
+                                            </div>
+                                            <div>
+                                                <p class="footer-texts">
+                                                    <b>Note:</b> Email will be sent from the Gmail account currently
+                                                    logged in
+                                                    on your device/browser.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </section>
+    </div>
+    <script>
+        function scrollToDestinations() {
+
+            document.getElementById("popular-destinations")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+        }
+        // ============================
+        // AUTO LOGIN CHECK
+        // ============================
+        window.addEventListener("load", () => {
+
+            const user = JSON.parse(sessionStorage.getItem("user"));
+
+            if (user) {
+
+                // desktop
+                document.getElementById("desktopAuthButtons").style.display = "none";
+                document.getElementById("desktopProfile").style.display = "flex";
+                document.getElementById("desktopUserName").innerText = user.name;
+
+                // mobile
+                document.getElementById("authButtons").style.display = "none";
+                document.getElementById("profileSection").style.display = "flex";
+                document.getElementById("mobileUserName").innerText = user.name;
+            }
+        });
+
+
+        // ============================
+        // FETCH LISTINGS
+        // ============================
+        async function fetchListings() {
+
+            try {
+
+                const response = await fetch("http://localhost:3000/listings");
+                const listings = await response.json();
+
+                const firstEight = listings.slice(0, 8);
+
+                const container = document.getElementById("listing-container");
+                container.innerHTML = "";
+
+                firstEight.forEach((item) => {
+
+                    container.insertAdjacentHTML("beforeend", `
+                        <div class="col-sm-3">
+                    <div class="travel-card">
+                        <img src="${item.image}" alt="card-image" class="card-image">
+
+                        <div class="travel-card-text">
+
+                            <div class="travel-card-location">
+                                <img src="./assets/icons/Location.svg" alt="Location" class="location-image">
+
+                                <span class="location">
+                                    ${item.location}
+                                </span>
+                            </div>
+
+                            <div class="location-head-text">
+
+                                <p class="location-heading">
+                                    ${item.title}
+                                </p>
+
+                                <p class="location-text">
+                                    Rating: ${item.rating}
+                                </p>
+
+                            </div>
+
+                            <p class="location-cost">
+                                ₹ ${item.price}
+
+                                <span class="cost-unit">
+                                    /person
+                                </span>
+                            </p>
+
+                            <button class="book-button" onclick="bookNow('${item._id}')">
+                                Book now!
+                                <img src="./assets/icons/Right.svg" alt="right">
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+                    `);
+
+                });
+
+            } catch (error) {
+                console.log("Error:", error);
+            }
+        }
+
+        fetchListings();
+
+
+        // ============================
+        // DESKTOP SIGNUP
+        // ============================
+        document.getElementById("desktopSignupForm")
+            .addEventListener("submit", async (e) => {
+
+                e.preventDefault();
+
+                const name = document.getElementById("signupname").value;
+                const email = document.getElementById("signupemail").value;
+                const password = document.getElementById("signuppwd").value;
+
+                const response = await fetch("http://localhost:3000/signup", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await response.json();
+
+                alert(data.message);
+
+                // MODAL CLOSE
+                const signupModal = bootstrap.Modal.getInstance(
+                    document.getElementById("signupModal")
+                );
+
+                signupModal.hide();
+            });
+
+
+        // ============================
+        // DESKTOP LOGIN
+        // ============================
+        document.getElementById("desktopLoginForm")
+            .addEventListener("submit", async (e) => {
+
+                e.preventDefault();
+
+                const email = document.getElementById("loginemail").value;
+                const password = document.getElementById("loginpwd").value;
+
+                const response = await fetch("http://localhost:3000/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                alert(data.message);
+
+                if (response.status === 200) {
+
+                    const user = data.user;
+
+                    sessionStorage.setItem("user", JSON.stringify(user));
+
+                    document.getElementById("desktopAuthButtons").style.display = "none";
+                    document.getElementById("desktopProfile").style.display = "flex";
+                    document.getElementById("desktopUserName").innerText = user.name;
+
+                    document.getElementById("authButtons").style.display = "none";
+                    document.getElementById("profileSection").style.display = "flex";
+                    document.getElementById("mobileUserName").innerText = user.name;
+
+                    // MODAL CLOSE
+                    const loginModal = bootstrap.Modal.getInstance(
+                        document.getElementById("loginModal")
+                    );
+
+                    loginModal.hide();
+                }
+            });
+
+
+        // ============================
+        // MOBILE SIGNUP
+        // ============================
+        document.getElementById("signupForm")
+            .addEventListener("submit", async (e) => {
+
+                e.preventDefault();
+
+                const name = document.getElementById("mobileSignupname").value;
+                const email = document.getElementById("mobileSignupemail").value;
+                const password = document.getElementById("mobileSignuppwd").value;
+
+                const response = await fetch("http://localhost:3000/signup", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await response.json();
+
+                alert(data.message);
+
+                // MODAL CLOSE
+                const mobileSignupModal = bootstrap.Modal.getInstance(
+                    document.getElementById("mobileSignup")
+                );
+
+                mobileSignupModal.hide();
+            });
+
+
+        // ============================
+        // MOBILE LOGIN
+        // ============================
+        document.getElementById("loginForm")
+            .addEventListener("submit", async (e) => {
+
+                e.preventDefault();
+
+                const email = document.getElementById("mobilemail").value;
+                const password = document.getElementById("mobilepwd").value;
+
+                const response = await fetch("http://localhost:3000/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                alert(data.message);
+
+                if (response.status === 200) {
+
+                    const user = data.user;
+
+                    sessionStorage.setItem("user", JSON.stringify(user));
+
+                    document.getElementById("authButtons").style.display = "none";
+                    document.getElementById("profileSection").style.display = "flex";
+                    document.getElementById("mobileUserName").innerText = user.name;
+
+                    document.getElementById("desktopAuthButtons").style.display = "none";
+                    document.getElementById("desktopProfile").style.display = "flex";
+                    document.getElementById("desktopUserName").innerText = user.name;
+
+                    // MODAL CLOSE
+                    const mobileLoginModal = bootstrap.Modal.getInstance(
+                        document.getElementById("mobileLogin")
+                    );
+
+                    mobileLoginModal.hide();
+                }
+            });
+
+
+        // ============================
+        // DESKTOP LOGOUT
+        // ============================
+        const desktopLogoutBtn = document.getElementById("desktopLogoutBtn");
+
+        if (desktopLogoutBtn) {
+            desktopLogoutBtn.addEventListener("click", () => {
+
+                sessionStorage.removeItem("user");
+
+                document.getElementById("desktopProfile").style.display = "none";
+                document.getElementById("desktopAuthButtons").style.display = "flex";
+
+                document.getElementById("profileSection").style.display = "none";
+                document.getElementById("authButtons").style.display = "flex";
+            });
+        }
+
+
+        // ============================
+        // MOBILE LOGOUT
+        // ============================
+        const mobileLogoutBtn = document.getElementById("mobileLogoutBtn");
+
+        if (mobileLogoutBtn) {
+            mobileLogoutBtn.addEventListener("click", () => {
+
+                sessionStorage.removeItem("user");
+
+                document.getElementById("profileSection").style.display = "none";
+                document.getElementById("authButtons").style.display = "flex";
+
+                document.getElementById("desktopProfile").style.display = "none";
+                document.getElementById("desktopAuthButtons").style.display = "flex";
+            });
+        }
+        // ============================
+        // BOOK NOW
+        // ============================
+        async function bookNow(listingId) {
+
+            // login check
+            const user = JSON.parse(sessionStorage.getItem("user"));
+
+            if (!user) {
+
+                alert("Please login first");
+                return;
+            }
+
+            try {
+
+                const response = await fetch("http://localhost:3000/bookings", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        user_id: user.user_id,
+                        listing_id: listingId
+                    })
+                });
+
+                const data = await response.json();
+
+                alert(data.message);
+
+            } catch (err) {
+
+                console.log(err);
+
+                alert("Booking failed");
+            }
+        }
+
+        function openGmail() {
+
+            window.open(
+                "https://mail.google.com/mail/?view=cm&fs=1&to=travlingweb@gmail.com",
+                "_blank"
+            );
+
+        }
+
+    </script>
+</body>
+
+</html>

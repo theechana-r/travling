@@ -1,0 +1,197 @@
+@font-face {
+    font-family: poppins;
+    src: url(/client/assets/fonts/Poppins-Regular.ttf)
+}
+
+@font-face {
+    font-family: poppins-bold;
+    src: url(/client/assets/fonts/Poppins-Bold.ttf);
+}
+
+body {
+    background-image: linear-gradient(180deg, #E2F6FC 0%, white 20%);
+    background-repeat: no-repeat;
+}
+
+.header {
+    padding-left: 70px;
+}
+
+.admin-container {
+    margin: auto;
+}
+
+.admin-title {
+    font-family: poppins-bold;
+    font-size: 38px;
+    color: #333333;
+    text-align: center;
+}
+
+.admin-card {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 40px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+    font-family: poppins-bold;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.table-style {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-head {
+    background: #42A8C3;
+    color: white;
+}
+
+.table-body {
+    color: #334155;
+}
+
+.table-titles,
+.table-texts {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-family: poppins;
+    font-size: 14px;
+}
+
+#addProductForm {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.add-input {
+    height: 30px;
+    font-family: poppins;
+    padding-left: 5px;
+}
+
+#add-btn {
+    background-color: #42A8C3;
+    color: #ffffff;
+    border-width: 0px;
+    width: 150px;
+    height: 40px;
+    border-radius: 9px;
+    font-family: poppins-bold;
+}
+
+.admin-layout {
+    display: flex;
+    gap: 30px;
+}
+
+.sidebar {
+    width: 250px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.menu-item {
+    padding: 15px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-family: poppins;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.menu-icons {
+    font-size: 20px;
+}
+
+.menu-item:hover {
+    background: #f0f0f0;
+}
+
+.content-area {
+    flex: 1;
+}
+
+.dash-head {
+    display: flex;
+    gap: 70px;
+    align-items: center;
+}
+
+.dash-head2 {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.user-img, .cart-img {
+    width: 50px;
+    height: 50px;
+}
+
+.dashboard-cards {
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+}
+
+.count-card {
+    display: flex;
+    gap: 50px;
+}
+
+.dash-card {
+    width: 250px;
+    padding: 20px;
+    background-color: #42A8C3;
+    color: #ffffff;
+    border-radius: 10px;
+    font-family: poppins-bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 10px 10px 10px #777777;
+    transition: 0.5s ease;
+}
+
+.dash-card:hover {
+    transform: scale(1.05);
+}
+
+.count {
+    font-family: poppins-bold;
+    font-size: 24px;
+}
+
+@media screen and (max-width: 768px) {
+
+    .admin-title {
+        font-size: 28px;
+    }
+
+    .card-header {
+        font-size: 16px;
+    }
+
+    .table-titles,
+    .table-texts {
+        padding: 10px;
+        font-size: 12px;
+    }
+}

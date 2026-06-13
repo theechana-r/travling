@@ -1,0 +1,33 @@
+@font-face {
+    font-family: lato;
+    src: url(/client/assets/fonts/Lato-Regular.ttf);
+}
+
+@font-face {
+    font-family: lato-bold;
+    src: url(/client/assets/fonts/Lato-Bold.ttf);
+}
+
+.about-us {
+    margin: 30px;
+}
+
+.heading {
+    font-family: lato-bold;
+    font-weight: 700;
+    font-size: 52px;
+    line-height: 64px;
+    vertical-align: middle;
+    text-align: center;
+    color: #333333;
+    margin-bottom: 20px;
+}
+
+.content {
+    font-family: lato;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 27px;
+    letter-spacing: 1px;
+    color: #333333;
+}

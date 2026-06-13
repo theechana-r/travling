@@ -1,0 +1,51 @@
+@font-face {
+    font-family: lato-bold;
+    src: url(/client/assets/fonts/Lato-Bold.ttf);
+}
+
+@font-face {
+    font-family: lato;
+    src: url(/client/assets/fonts/Lato-Regular.ttf);
+}
+
+.help {
+    margin-top: 30px;
+}
+
+.help-title {
+    font-family: lato-bold;
+    font-weight: 700;
+    font-size: 52px;
+    line-height: 64px;
+    vertical-align: middle;
+    text-align: center;
+    color: #333333;
+    margin-bottom: 20px;
+}
+
+.content {
+    font-family: lato;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 27px;
+    letter-spacing: 1px;
+    color: #333333;
+    text-align: center;
+}
+
+.collapse-container {
+    background-color: #42A8C3;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    font-family: lato;
+    box-shadow: 5px 10px 18px #333333;
+}
+
+.collapse-head {
+    background-color: #E2F6FC ;
+}
+
+.row1 {
+    margin-bottom: 10px;
+}

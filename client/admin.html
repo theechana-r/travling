@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travling! Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/admin_style.css">
+
+</head>
+
+<body>
+    <header class="header">
+        <div class="head-container">
+            <div class="container">
+                <div class="laptop-menu">
+                    <nav class="navbar navbar-expand-sm">
+                        <div class="container-fluid">
+
+                            <span class="navbar-text">
+                                <div class="head-text">Travling!</div>
+                            </span>
+
+                        </div>
+                    </nav>
+                </div>
+            </div>
+            <div class="container">
+                <div class="mobile-menu">
+                    <div class="container-fluid">
+                        <div class="mobile-head">
+                            <span class="head-text">Travling!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="admin-layout">
+
+        <!-- LEFT SIDEBAR -->
+        <div class="sidebar">
+
+            <div class="menu-item active" onclick="showSection('dashboardSection')">
+                <i class="fa fa-dashboard menu-icons"></i> Dashboard
+            </div>
+
+            <div class="menu-item" onclick="showSection('bookingSection')">
+                <i class="fa fa-list menu-icons"></i> Booking Details
+            </div>
+
+            <div class="menu-item" onclick="showSection('messageSection')">
+                <i class="fa fa-address-book menu-icons"></i> Contact Messages
+            </div>
+
+            <div class="menu-item" onclick="showSection('addProductSection')">
+                <i class="fa fa-plus-circle menu-icons"></i> Add Destination
+            </div>
+
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="content-area">
+
+            <!-- DASHBOARD -->
+            <div id="dashboardSection">
+
+                <div class="dashboard-cards">
+                    <div class="card-header">
+                        <h2>Dashboard</h2>
+                    </div>
+                    <div class="count-card">
+                        <div class="dash-card">
+                            <div class="dash-head">
+                                <h3>Total Users</h3>
+                                <img src="./assets/img/user.png" alt="users" class="user-img">
+                            </div>
+                            <p id="userCount" class="count"></p>
+                        </div>
+
+                        <div class="dash-card">
+                            <div class="dash-head2">
+                                <h3>Total Destinations</h3>
+                                <img src="./assets/img/cart.png" alt="cart" class="cart-img">
+                            </div>
+                            <p id="productCount" class="count"></p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BOOKINGS -->
+            <div id="bookingSection" style="display:none;">
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h2>Booking Details</h2>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="table-style">
+                            <thead class="table-head">
+                                <tr>
+                                    <th class="table-titles">User Name</th>
+                                    <th class="table-titles">Email</th>
+                                    <th class="table-titles">Destination</th>
+                                    <th class="table-titles">Price</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingTable" class="table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MESSAGES -->
+            <div id="messageSection" style="display:none;">
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h2>Contact Messages</h2>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="table-style">
+                            <thead class="table-head">
+                                <tr>
+                                    <th class="table-titles">Name</th>
+                                    <th class="table-titles">Phone</th>
+                                    <th class="table-titles">Email</th>
+                                    <th class="table-titles">Message</th>
+                                </tr>
+                            </thead>
+                            <tbody id="messageTable" class="table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADD PRODUCT -->
+            <div id="addProductSection" style="display:none;">
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h2>Add Destination</h2>
+                    </div>
+
+                    <form id="addProductForm">
+
+                        <input type="text" id="title" class="add-input" placeholder="Title">
+
+                        <input type="text" id="location" class="add-input" placeholder="Location">
+
+                        <input type="number" id="price" class="add-input" placeholder="Price">
+
+                        <input type="number" step="0.1" class="add-input" id="rating" placeholder="Rating">
+
+                        <input type="text" id="image" class="add-input" placeholder="Image URL">
+
+                        <button type="submit" id="add-btn">
+                            Add Product
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <script>
+
+        // ================= BOOKINGS =================
+        async function loadBookings() {
+
+            try {
+
+                const response = await fetch("http://localhost:3000/all-bookings");
+                const data = await response.json();
+                const table = document.getElementById("bookingTable");
+                table.innerHTML = "";
+                data.forEach((item) => {
+                    table.innerHTML += `
+                        <tr>
+                            <td class="table-texts">${item.user_id.name}</td>
+                            <td class="table-texts">${item.user_id.email}</td>
+                            <td class="table-texts">${item.listing_id.title}</td>
+                            <td class="table-texts">₹ ${item.listing_id.price}</td>
+                        </tr>
+                    `;
+                });
+            } catch (err) {
+                console.log(err);
+            }
+        }
+
+        // ================= MESSAGES =================
+        async function loadMessages() {
+            try {
+                const response = await fetch("http://localhost:3000/all-messages");
+                const data = await response.json();
+                const table = document.getElementById("messageTable");
+                table.innerHTML = "";
+                data.forEach((item) => {
+                    table.innerHTML += `
+                        <tr>
+                            <td class="table-texts">${item.name}</td>
+                            <td class="table-texts">${item.phone}</td>
+                            <td class="table-texts">${item.email}</td>
+                            <td class="table-texts">${item.message}</td>
+                        </tr>
+                    `;
+                });
+            } catch (err) {
+                console.log(err);
+            }
+        }
+
+        loadBookings();
+        loadMessages();
+
+        document
+            .getElementById("addProductForm")
+            .addEventListener("submit", async (e) => {
+
+                e.preventDefault();
+
+                const title = document.getElementById("title").value;
+                const location = document.getElementById("location").value;
+                const price = document.getElementById("price").value;
+                const rating = document.getElementById("rating").value;
+                const image = document.getElementById("image").value;
+
+                const response = await fetch(
+                    "http://localhost:3000/add-listing",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            title,
+                            location,
+                            price,
+                            rating,
+                            image
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                alert(data.message);
+
+            });
+
+        //===========DASHBOARD============
+        function showSection(sectionId) {
+
+            document.getElementById("dashboardSection").style.display = "none";
+            document.getElementById("bookingSection").style.display = "none";
+            document.getElementById("messageSection").style.display = "none";
+            document.getElementById("addProductSection").style.display = "none";
+
+            document.getElementById(sectionId).style.display = "block";
+        }
+        async function loadDashboard() {
+
+            const response = await fetch(
+                "http://localhost:3000/dashboard-count"
+            );
+
+            const data = await response.json();
+
+            document.getElementById("userCount").innerText =
+                data.userCount;
+
+            document.getElementById("productCount").innerText =
+                data.productCount;
+        }
+
+        loadDashboard();
+    </script>
+</body>
+
+</html>

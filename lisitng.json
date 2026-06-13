@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Beach Paradise Resort",
+    "location": "Goa, India",
+    "price": 4500,
+    "rating": 4.5,
+    "image": "./assets/img/pic (1).png"
+  },
+  {
+    "title": "Mountain View Cottage",
+    "location": "Manali, India",
+    "price": 3200,
+    "rating": 4.3,
+    "image": "./assets/img/pic (2).png"
+  },
+  {
+    "title": "City Lights Hotel",
+    "location": "Mumbai, India",
+    "price": 5200,
+    "rating": 4.7,
+    "image": "./assets/img/pic (3).png"
+  },
+  {
+    "title": "Lake Side Villa",
+    "location": "Udaipur, India",
+    "price": 6100,
+    "rating": 4.8,
+    "image": "./assets/img/pic (4).png"
+  }
+]
