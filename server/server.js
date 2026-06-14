@@ -9,9 +9,11 @@ app.use(cors());
 app.use(express.json());
 
 // DB
-mongoose.connect("mongodb://127.0.0.1:27017/TravelDatabase")
-.then(() => console.log("MongoDB Connected"))
-.catch(err => console.log(err));
+mongoose.connect(
+    "mongodb://theechana:theechana30@ac-gz4bnhd-shard-00-00.0txu97z.mongodb.net:27017,ac-gz4bnhd-shard-00-01.0txu97z.mongodb.net:27017,ac-gz4bnhd-shard-00-02.0txu97z.mongodb.net:27017/TravelDatabase?ssl=true&replicaSet=atlas-lulsjh-shard-0&authSource=admin&appName=Travling"
+)
+    .then(() => console.log("MongoDB Connected"))
+    .catch(err => console.log(err));
 
 // ================= LISTING =================
 const listingSchema = new mongoose.Schema({
@@ -133,7 +135,7 @@ app.post("/login", async (req, res) => {
             user: {
                 name: user.name,
                 email: user.email,
-                user_id:user._id
+                user_id: user._id
             }
         });
 
@@ -314,6 +316,8 @@ app.get("/dashboard-count", async (req, res) => {
 });
 
 // ================= SERVER =================
-app.listen(3000, () => {
-    console.log("Server running on 3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on ${PORT}`);
 });
