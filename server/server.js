@@ -314,7 +314,9 @@ app.get("/dashboard-count", async (req, res) => {
     }
 
 });
-
+app.get("/", (req, res) => {
+    res.send("Travel API Working 🚀");
+});
 // ================= SERVER =================
 const PORT = process.env.PORT || 3000;
 
